@@ -143,7 +143,7 @@ RUN set -x && \
       bsdmainutils \
       ca-certificates \
       ldnsutils \
-      libevent-2.1-7 \
+      libevent-2.1-7t64 \
       libnghttp2-14 \
       libexpat1 \
       libprotobuf-c1 && \
