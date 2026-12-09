@@ -88,7 +88,7 @@ RUN build_deps="curl gcc libc-dev libevent-dev libexpat1-dev libnghttp2-dev make
       bsdmainutils \
       ca-certificates \
       ldnsutils \
-      libevent-2.1-7 \
+      libevent-2.1-7t64 \
       libexpat1 \
       libprotobuf-c-dev \
       protobuf-c-compiler && \
