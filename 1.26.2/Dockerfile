@@ -1,6 +1,6 @@
 ARG UNBOUND_VERSION=1.26.2
 
-FROM debian:trixie AS openssl
+FROM ubuntu:26.04 AS openssl
 LABEL maintainer="Matthew Vance"
 
 ENV NAME=unbound \
@@ -32,7 +32,7 @@ ENV VERSION_OPENSSL=openssl-3.5.10 \
 WORKDIR /tmp/src
 
 RUN set -e -x && \
-    build_deps="build-essential ca-certificates curl dirmngr gnupg libidn2-0-dev libssl-dev" && \
+    build_deps="build-essential ca-certificates curl dirmngr gnupg libidn2-dev libssl-dev" && \
     DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y --no-install-recommends \
       $build_deps && \
     curl -fL "${SOURCE_OPENSSL}${VERSION_OPENSSL}/${VERSION_OPENSSL}.tar.gz" -o openssl.tar.gz && \
@@ -66,7 +66,7 @@ RUN set -e -x && \
         /var/tmp/* \
         /var/lib/apt/lists/*
 
-FROM debian:trixie AS unbound
+FROM ubuntu:26.04 AS unbound
 LABEL maintainer="Matthew Vance"
 
 ARG UNBOUND_VERSION
@@ -85,10 +85,10 @@ RUN build_deps="curl gcc libc-dev libevent-dev libexpat1-dev libnghttp2-dev make
     DEBIAN_FRONTEND=noninteractive apt-get upgrade -y && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       $build_deps \
-      bsdmainutils \
+      bsdextrautils \
       ca-certificates \
       ldnsutils \
-      libevent-2.1-7 \
+      libevent-2.1-7t64 \
       libexpat1 \
       libprotobuf-c-dev \
       protobuf-c-compiler && \
@@ -125,7 +125,7 @@ RUN build_deps="curl gcc libc-dev libevent-dev libexpat1-dev libnghttp2-dev make
         /var/lib/apt/lists/*
 
 
-FROM debian:trixie
+FROM ubuntu:26.04
 LABEL maintainer="Matthew Vance"
 
 ARG UNBOUND_VERSION
@@ -140,10 +140,10 @@ COPY --from=unbound /opt /opt
 
 RUN set -x && \
     DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y --no-install-recommends \
-      bsdmainutils \
+      bsdextrautils \
       ca-certificates \
       ldnsutils \
-      libevent-2.1-7 \
+      libevent-2.1-7t64 \
       libnghttp2-14 \
       libexpat1 \
       libprotobuf-c1 && \
@@ -159,7 +159,7 @@ RUN set -x && \
 
 COPY data/ /
 
-RUN chmod +x /unbound.sh
+RUN chmod +x /unbound.sh && /opt/unbound/sbin/unbound -V && command -v drill
 
 WORKDIR /opt/unbound/
 
